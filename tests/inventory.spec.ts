@@ -39,12 +39,14 @@ test.describe('Product list', () => {
     await expect.poll(() => inventoryPage.prices()).toEqual([...prices].sort((a, b) => b - a));
   });
 
-  test('opens the detail page of the chosen product', async ({ page, inventoryPage }) => {
+  test('opens the detail page of the chosen product', async ({ page, inventoryPage, productPage }) => {
     const { name, price } = products.fleeceJacket;
     await inventoryPage.openDetails(name);
 
     await expect(page).toHaveURL(/inventory-item\.html/);
-    await expect(page.getByTestId('inventory-item-name')).toHaveText(name);
-    await expect(page.getByTestId('inventory-item-price')).toHaveText(`$${price}`);
+    // The URL changes before the new page is drawn, so wait for the page itself.
+    await expect(productPage.backButton).toBeVisible();
+    await expect(productPage.name).toHaveText(name);
+    await expect(productPage.price).toHaveText(`$${price}`);
   });
 });

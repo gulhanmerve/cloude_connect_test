@@ -7,8 +7,10 @@ export class CartPage {
   readonly continueShoppingButton: Locator;
 
   constructor(private readonly page: Page) {
-    this.items = page.getByTestId('inventory-item');
-    this.itemNames = page.getByTestId('inventory-item-name');
+    // The product list uses the same names, so look only inside the cart.
+    const cart = page.getByTestId('cart-contents-container');
+    this.items = cart.getByTestId('inventory-item');
+    this.itemNames = cart.getByTestId('inventory-item-name');
     this.checkoutButton = page.getByTestId('checkout');
     this.continueShoppingButton = page.getByTestId('continue-shopping');
   }
