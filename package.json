@@ -1,0 +1,22 @@
+{
+  "name": "ecommerce-playwright-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end tests for the Swag Labs demo shop, written with Playwright and TypeScript",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:smoke": "playwright test --project=chromium --grep @smoke",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}
