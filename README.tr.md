@@ -14,7 +14,7 @@ Test otomasyonu pratiği için hazırlanmış açık demo mağaza [Swag Labs](ht
 | Ödeme | `tests/checkout.spec.ts` | tam sipariş, ara toplam, vergi ve toplam, zorunlu alanlar |
 | Bilinen hatalar | `tests/known-defects.spec.ts` | mağazanın test olarak belgelenmiş 3 hatası |
 
-Toplam 27 test var ve her biri 3 tarayıcıda çalışır.
+Toplam 28 test var ve her biri 3 tarayıcıda çalışır.
 
 ## Bilgisayarında çalıştırma
 

@@ -29,6 +29,15 @@ test.describe('Login', () => {
       await expect(page).not.toHaveURL(/inventory\.html/);
     });
   }
+
+  test('the error message can be closed', async ({ loginPage }) => {
+    await loginPage.login(users.standard, 'wrong');
+    await expect(loginPage.error).toBeVisible();
+
+    await loginPage.closeErrorButton.click();
+
+    await expect(loginPage.error).toBeHidden();
+  });
 });
 
 test.describe('Session', () => {

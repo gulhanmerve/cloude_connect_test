@@ -16,7 +16,7 @@ End-to-end tests for [Swag Labs](https://www.saucedemo.com), a public demo shop 
 | Checkout | `tests/checkout.spec.ts` | full order, subtotal, tax and total, required fields |
 | Known defects | `tests/known-defects.spec.ts` | 3 defects of the shop, documented as tests |
 
-There are 27 tests, and each one runs in 3 browsers.
+There are 28 tests, and each one runs in 3 browsers.
 
 ## Run the tests
 
