@@ -32,6 +32,15 @@ test.describe('Cart', () => {
     await expect(header.cartBadge).toHaveText('1');
   });
 
+  test('is empty after the last product is removed', async ({ inventoryPage, header, cartPage }) => {
+    await inventoryPage.addToCart(backpack.name);
+    await header.openCart();
+    await cartPage.remove(backpack.name);
+
+    await expect(cartPage.items).toHaveCount(0);
+    await expect(header.cartBadge).toBeHidden();
+  });
+
   test('keeps its products after a page reload', async ({ page, inventoryPage, header }) => {
     await inventoryPage.addToCart(backpack.name);
     await page.reload();
