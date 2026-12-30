@@ -34,6 +34,13 @@ test.describe('Checkout', () => {
     expect(summary.total).toBeCloseTo(subtotal + tax, 2);
   });
 
+  test('cancel returns to the cart and keeps its products', async ({ page, checkoutPage, cartPage }) => {
+    await checkoutPage.cancelButton.click();
+
+    await expect(page).toHaveURL(/cart\.html/);
+    await expect(cartPage.itemNames).toHaveText([backpack.name, bikeLight.name]);
+  });
+
   const missingFields = [
     { field: 'firstName', error: 'First Name is required' },
     { field: 'lastName', error: 'Last Name is required' },

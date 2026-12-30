@@ -7,6 +7,7 @@ export class CheckoutPage {
   readonly lastName: Locator;
   readonly postalCode: Locator;
   readonly continueButton: Locator;
+  readonly cancelButton: Locator;
   readonly error: Locator;
   readonly itemNames: Locator;
   readonly finishButton: Locator;
@@ -20,6 +21,7 @@ export class CheckoutPage {
     this.lastName = page.getByTestId('lastName');
     this.postalCode = page.getByTestId('postalCode');
     this.continueButton = page.getByTestId('continue');
+    this.cancelButton = page.getByTestId('cancel');
     this.error = page.getByTestId('error');
     this.itemNames = page.getByTestId('inventory-item-name');
     this.finishButton = page.getByTestId('finish');
